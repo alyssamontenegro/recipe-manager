@@ -12,4 +12,4 @@ COPY . .
 
 EXPOSE 5000
 
-CMD ["sh", "-c", "flask --app app:create_app db upgrade && gunicorn --bind 0.0.0.0:${PORT:-5000} 'app:create_app()'"]
+CMD ["sh", "-c", "python -c 'from app import create_app, db; app = create_app(); app.app_context().push(); db.create_all()' && gunicorn --bind 0.0.0.0:${PORT:-5000} 'app:create_app()'"]
